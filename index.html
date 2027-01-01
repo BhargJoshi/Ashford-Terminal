@@ -13,7 +13,7 @@
 </head>
 <body>
 <nav class="rail" aria-label="Sections">
-  <img class="logo" src="assets/logo.png" alt="Ashford Capital logo" onerror="this.remove()"><div class="rail-brand">Ashford Capital</div><div class="rail-sub">Market Intelligence</div>
+  <img class="logo" src="assets/img/ashford-logo.png" alt="Ashford Capital logo" onerror="this.remove()"><div class="rail-brand">Ashford Capital</div><div class="rail-sub">Market Intelligence</div>
   <a href="#brief">Briefing</a>
   <a href="#analysis">Analysis</a>
   <a href="#assets">Cross-asset map</a>
@@ -36,7 +36,7 @@
   </header>
 
   <div class="control-row">
-    <textarea id="input" rows="2" placeholder="Paste a news article, research note or announcement, then press Analyse" aria-label="Source text"></textarea>
+    <textarea id="input" rows="1" placeholder="Paste a news article, research note or announcement, then press Analyse" aria-label="Source text"></textarea>
     <input type="file" id="file" accept=".txt,.md,.json,.docx,.pdf" hidden>
     <button class="btn" id="analyseBtn">Analyse</button>
     <button class="btn" id="uploadBtn">Upload file</button>
@@ -50,9 +50,9 @@
   <footer class="term-footer"><span>Educational analysis. Not a signal or investment advice.</span><span>Ashford Capital</span></footer>
 </div>
 
-<button class="chat-fab" id="chatFab" aria-label="Open terminal assistant">Ask</button>
+<button class="chat-fab" id="chatFab" aria-label="Ask the Ashford assistant" title="Ask the Ashford assistant"><svg viewBox="0 0 40 40" fill="none" stroke="#f2ebde" stroke-width="2.5" aria-hidden="true"><path d="M20 10V5"/><circle cx="20" cy="4" r="2"/><rect x="7" y="10" width="26" height="22" rx="8"/><circle cx="15" cy="20" r="2" fill="#f2ebde"/><circle cx="25" cy="20" r="2" fill="#f2ebde"/><path d="M15 26q5 3 10 0M3 18v7M37 18v7"/></svg><img src="assets/img/ashford-logo.png" alt="" onerror="this.remove()"></button>
 <div class="chat-panel hidden" id="chatPanel">
-  <div class="chat-head"><div><div class="chat-head-title">Terminal Assistant</div><div class="chat-head-sub">Explains what is on screen</div></div>
+  <div class="chat-head"><div class="bot-head"><img src="assets/img/ashford-logo.png" alt="" onerror="this.remove()"><div><div class="chat-head-title">Terminal Assistant</div><div class="chat-head-sub">Explains what is on screen</div></div></div>
     <button class="detail-close" id="chatClose" aria-label="Close assistant">×</button></div>
   <div class="chat-messages" id="chatLog"></div>
   <form class="chat-input-row" id="chatForm">
@@ -68,6 +68,7 @@
 <script src="js/sample.js"></script>
 <script src="js/views.js"></script>
 <script src="js/visuals.js"></script>
+<script src="js/redesign.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

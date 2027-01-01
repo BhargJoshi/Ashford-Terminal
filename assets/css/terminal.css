@@ -20,3 +20,33 @@ body{font-family:Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .vz textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px}
 .full>summary{cursor:pointer;font-weight:700;padding:10px 0}.full .view-title{display:none}
 @media(max-width:760px){.dash,.steps{grid-template-columns:1fr}}
+
+/* Redesign */
+body{background:#faf8f3;font-size:14px}
+.top{margin-bottom:6px;gap:8px}.top input{height:32px}
+.control-row{display:flex;gap:6px;align-items:center;margin-bottom:10px;padding:6px}
+.control-row textarea{flex:1;height:32px;min-height:32px;padding:6px}.control-row textarea:focus{height:90px}
+.top .btn,.control-row .btn{padding:5px 10px;font-size:12px;min-height:0}
+.take{background:#241014;color:#f2ebde;border-left:6px solid #c1121f;padding:14px 18px;margin:10px 0 16px}
+.take b{color:#e8b4b8;font-size:12px}.take p{font-size:17px;font-weight:600;margin:4px 0}.take small{color:#c9b998}
+.stats{display:flex;gap:28px;margin-bottom:12px}.stats b{display:block;font-size:28px;color:#a4161a}
+.card{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #e6dccb}
+.num{font:700 22px ui-monospace,monospace;color:#c9b998}.card.hot .num{color:#a4161a}
+.linkbtn.head{font-size:16px;font-weight:700;text-align:left;text-decoration:none;color:#241014}.linkbtn.head:hover{color:#a4161a}
+.card .meta{margin:2px 0 6px}
+.chip2{display:inline-block;font-size:12px;padding:2px 9px;margin:0 5px 4px 0;border-radius:20px;background:#f3eee3}
+.chip2.up{background:#dcefe2;color:#14532d}.chip2.down{background:#f6dcdc;color:#7f1d1d}
+.why summary{cursor:pointer;color:#a4161a;font-size:12px;font-weight:600}.why>div{padding:6px 0;color:#444;font-weight:400}
+.split{display:flex;height:16px;min-width:140px;font-size:11px;color:#fff;background:#eee7d8}
+.split i{background:#2e7d4f;font-style:normal;text-align:center}.split u{background:#a4161a;text-decoration:none;text-align:center}.split em{background:#eee7d8}
+.vs{background:#fff;border:1px solid #e6dccb;padding:14px;margin-bottom:12px}
+.vs>div{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.vs span{background:#f3eee3;padding:10px;border-bottom:3px solid #2e7d4f}.vs span:last-child{border-color:#a4161a}
+.vs>div>b{background:#241014;color:#fff;border-radius:50%;padding:9px 7px;font-size:12px}
+.vz{border-width:1px 0 0;border-top:2px solid #241014;background:transparent}
+.checks li{margin:3px 0}
+.rail .logo{background:#fff;padding:6px;border-radius:6px}
+.chat-fab{width:62px;height:62px;border-radius:20px;padding:0;position:fixed;display:grid;place-items:center;border:2px solid #e8b4b8}
+.chat-fab svg{width:40px;height:40px}.chat-fab img{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:#fff;object-fit:contain}
+.bot-head{display:flex;align-items:center;gap:8px}.bot-head img{width:28px;height:28px;background:#fff;border-radius:50%;object-fit:contain}
+@media(max-width:760px){.vs>div{grid-template-columns:1fr}.control-row{flex-wrap:wrap}}
