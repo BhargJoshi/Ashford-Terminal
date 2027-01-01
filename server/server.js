@@ -14,7 +14,7 @@ try {
 
 const PORT = +process.env.PORT || 8080;
 const HOST = '127.0.0.1'; // local only: the proxy has no login, so do not expose it
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png' };
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
 
 async function forward(res, url, opts) {
