@@ -69,7 +69,7 @@
     const p = $('#newsPanel');
     p.classList.remove('hidden');
     p.innerHTML = `<div class="box"><div class="row"><h3>News: ${V.esc(q)}</h3><button class="btn" data-news-add>Analyse selected</button><button class="btn" data-news-close>Close</button></div>
-      <ul class="plain">${news.map((a, i) => `<li><label><input type="checkbox" data-news="${i}"> <strong>${V.esc(a.title)}</strong></label>
+      <ul class="plain">${news.map((a, i) => `<li><label><input type="checkbox" data-news="${i}"> <strong>${V.esc(a.title)}</strong></label> <span class="tag">${V.esc(a.angle)}</span>
         <div>${V.esc(a.description)}</div><div class="meta">${V.esc(a.source)} · ${V.esc(a.publishedAt.slice(0, 16).replace('T', ' '))} UTC ${a.url ? `· <a href="${V.esc(a.url)}" target="_blank" rel="noopener noreferrer">Original article</a>` : ''}</div></li>`).join('') || '<li>No market-relevant articles found.</li>'}</ul>
       <p class="meta">The free news plan is delayed and supplies summaries, not full articles. For depth, open the original and paste its text.</p></div>`;
   }
