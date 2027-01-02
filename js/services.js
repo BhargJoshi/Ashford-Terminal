@@ -39,7 +39,7 @@
     const headers = { 'Content-Type': 'application/json' };
     let url = 'api/groq';
     if (!S.proxy.groq) {
-      if (!S.keys().groq) throw new Error('No Groq key configured. Add one in Settings.');
+      if (!S.keys().groq) throw new Error('This service is not available right now.');
       url = C.GROQ_URL; headers.Authorization = `Bearer ${S.keys().groq}`;
     }
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
@@ -110,7 +110,7 @@ ${source}
   S.fetchNews = async function (q) {
     let url = `api/news?q=${encodeURIComponent(q.slice(0, 100))}`;
     if (!S.proxy.news) {
-      if (!S.keys().news) throw new Error('No newsdata.io key configured. Add one in Settings.');
+      if (!S.keys().news) throw new Error('This service is not available right now.');
       url = `${C.NEWS_URL}?apikey=${encodeURIComponent(S.keys().news)}&q=${encodeURIComponent(q.slice(0, 100))}&category=${C.NEWS_CATEGORY}&language=en&size=10`;
     }
     const r = await fetch(url);
