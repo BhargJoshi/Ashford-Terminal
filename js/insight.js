@@ -4,7 +4,7 @@
   const V = MI.views, E = MI.engine, x = V.esc;
   const label = id => id === 'inr' ? 'USD/INR' : (MI.ASSETS.find(a => a.id === id) || { label: id }).label;
   const hits = (devs, id) => devs.flatMap(d => d.impacts.filter(i => i.asset === id).map(i => ({ d, i })));
-  const tally = (devs, id) => { const h = hits(devs, id), up = h.filter(q => q.i.dir === 'up').length, dn = h.filter(q => q.i.dir === 'down').length; return { id, h, up, dn, lean: up > dn ? 'Bullish' : dn > up ? 'Bearish' : 'Two-sided' }; };
+  const tally = (devs, id) => { const h = hits(devs, id), up = h.filter(q => q.i.dir === 'up').length, dn = h.filter(q => q.i.dir === 'down').length; return { id, h, up, dn, lean: up - dn > h.length - up - dn ? 'Bullish' : dn - up > h.length - up - dn ? 'Bearish' : 'Two-sided' }; };
   const pill = l => `<span class="pill ${l}">${{ Bullish: '▲', Bearish: '▼' }[l] || '↔'} ${l}</span>`;
   const bar = (u, d) => `<div class="split"><i style="flex:${u}">${u || ''}</i><em style="flex:${u + d ? 0 : 1}"></em><u style="flex:${d}">${d || ''}</u></div>`;
   const sig = (d, k) => d && d.scenarios[0] && d.scenarios[0][k][0] ? d.scenarios[0][k][0].text : '';
@@ -18,16 +18,25 @@
     const devs = [...ctx.devs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15);
     const rows = MI.ASSETS.map(a => tally(devs, a.id)).filter(r => r.h.length).sort((a, b) => Math.abs(b.up - b.dn) - Math.abs(a.up - a.dn) || b.h.length - a.h.length).slice(0, 5);
     const clear = rows.filter(r => r.lean !== 'Two-sided').slice(0, 2);
-    const head = clear.length ? clear.map(r => `${label(r.id)} leans ${r.lean.toLowerCase()}`).join(', ') : 'No clear lean yet. Wait for one side to gain evidence.';
+    const head = clear.length ? clear.map(r => `${label(r.id)}: ${r.lean.toLowerCase()} lean`).join(', ') : 'No clear lean yet. Wait for one side to gain evidence.';
     const box = `<section class="insight"><h2>Central insight</h2><p class="headline">${x(head)}</p>${rows.map(r => `<div class="poss"><b>${x(label(r.id))}</b>${pill(r.lean)}${bar(r.up, r.dn)}<span><small>${r.lean === 'Two-sided' ? 'Wait for' : 'Holds if'}</small> ${x(sig(r.h[0].d, 'confirm') || 'your own setup confirms')}<br><small>Drop if</small> ${x(sig(r.h[0].d, 'invalidate') || 'price moves against it')}</span></div>`).join('')}<p class="meta">Lean = count of recorded drivers in the latest ${devs.length} items. It is a bias to test, not a call.</p></section>
       <form class="askbar" id="askBar"><input aria-label="Ask Ashford AI" placeholder="e.g. What does this news mean for gold this week, and what would prove it wrong?" required><button>Ask AI</button></form><h2 class="sect">Core points</h2>`;
     return brief(ctx).replace(/<aside class="take">[\s\S]*?<\/aside>/, box).replace(/<div class="stats">(<div>[\s\S]*?<\/div>)*<\/div>/, '');
   };
 
+  function verdict(t, ctx, a) {
+    const o = ctx.data[a.series] || [], move = o.length > 1 ? o[o.length - 1].value - o[o.length - 2].value : 0;
+    const want = t.lean === 'Bullish' ? 'up' : 'down', d = (t.h.find(q => q.i.dir === want) || t.h[0] || {}).d;
+    const price = !move || t.lean === 'Two-sided' ? '' : (move > 0) === (want === 'up') ? ' The latest reading agrees.' : ' The latest reading disagrees, so wait for it to turn.';
+    const text = !t.h.length ? 'No news edge here. Wait for a driver.' : t.lean === 'Two-sided' ? `Wait. Drivers are mixed. Focus on: ${sig(d, 'confirm') || 'which side price accepts'}.` : `Focus on: ${sig(d, 'confirm') || 'price holding that direction'}. Look for your own setup ${want === 'up' ? 'on the upside' : 'on the downside'}; turn neutral if ${sig(d, 'invalidate') || 'price closes the other way'}.${price}`;
+    const bias = t.h.length && t.lean !== 'Two-sided' ? t.lean : 'Neutral';
+    return `<p class="verdict ${bias}"><b>${bias} bias</b>${x(text)}</p>`;
+  }
+
   V.assets = ctx => `<h1 class="view-title">Cross-asset map</h1>${take('Pick an asset and test your bias against both sides before acting.')}` + MI.ASSETS.map(a => {
     const t = tally(ctx.devs, a.id), last = (ctx.data[a.series] || []).slice(-1)[0];
     const side = (dir, name) => { const h = t.h.filter(q => q.i.dir === dir), d = h[0] && h[0].d; return `<div class="${dir === 'up' ? 'yes' : 'no'}"><b>${name} case</b>${h.length ? `<p>${x(h[0].i.why)}</p><p><small>Needs</small> ${x(sig(d, 'confirm') || 'price holding that direction')}</p><p><small>Wrong if</small> ${x(sig(d, 'invalidate') || 'price closes the other way')}</p>` : '<p>No recorded driver. Do not build this bias from the news here.</p>'}</div>`; };
-    return `<article class="asset"><div class="poss"><b>${x(label(a.id))}</b>${pill(t.lean)}${bar(t.up, t.dn)}<span>${last ? 'Latest ' + x(last.value) : ''}</span></div><details class="why"><summary>Build a bias</summary><div class="either">${side('up', 'Bullish')}${side('down', 'Bearish')}</div></details></article>`;
+    return `<article class="asset"><div class="poss"><b>${x(label(a.id))}</b>${pill(t.lean)}${bar(t.up, t.dn)}<span>${last ? 'Latest ' + x(last.value) : ''}</span></div><details class="why"><summary>Build a bias</summary><div class="either">${side('up', 'Bullish')}${side('down', 'Bearish')}</div>${verdict(t, ctx, a)}</details></article>`;
   }).join('');
 
   V.watch = ctx => `<h1 class="view-title">What to monitor</h1>${take('Decide your response before the event, not during it.')}` + (ctx.devs.filter(d => d.scenarios.length).slice(0, 12).map(d => {

@@ -18,7 +18,7 @@
     $('#view').innerHTML = V[v](ctx);
     document.querySelectorAll('.rail a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     $('#pills').innerHTML = [
-      `AI: ${S.can('groq') ? 'On' : 'Off (rule-based)'}`, `News: ${S.can('news') ? 'On' : 'No key'}`, `Recorded: ${ctx.devs.length}`
+      `AI: ${S.can('groq') ? 'On' : 'Rules mode'}`, `News: ${S.can('news') ? 'On' : 'Offline'}`, `Recorded: ${ctx.devs.length}`
     ].map(t => `<span class="pill">${V.esc(t)}</span>`).join('');
   }
   function go(v) { if (location.hash === '#' + v) render(); else location.hash = v; window.scrollTo(0, 0); }

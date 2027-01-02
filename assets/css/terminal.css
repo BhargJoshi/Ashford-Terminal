@@ -75,3 +75,18 @@ html[data-theme=dark]{color-scheme:dark;--bg:#000;--bg-inset:#141416;--card:#0f0
 [data-theme=dark] :is(.linkbtn.head,.why>div){color:#fff}
 [data-theme=dark] :is(.heat div,.chain li,.vs span,.chip2,.meter,.bar div,.tug,.split em){background:#1c1c20;color:#fff}
 [data-theme=dark] .heat .up{background:#10291c}[data-theme=dark] .heat .down{background:#33100f}[data-theme=dark] :is(.meter i,.bar i){background:#c1121f}
+
+/* Polish */
+.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:9px}
+.ticker{display:flex;justify-content:space-between;gap:16px;padding:7px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;font:600 12px ui-monospace,monospace;white-space:nowrap}
+#tape{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}#tape .up{color:var(--bull)}#tape .down{color:var(--bear)}#tape .flat,#clock{color:var(--text-faint)}
+button,.btn{border-radius:8px!important;transition:filter .15s,transform .05s}button:hover{filter:brightness(1.15)}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+input,textarea,select{border-radius:8px!important}
+.btn-primary,.askbar button{background:linear-gradient(#c1121f,#8e0d17)!important;border:1px solid #d94a55!important;color:#fff!important}
+.card,.asset{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.vs,.box,.insight,.take,.vz{border-radius:12px}
+.view-title{font-size:24px}
+.verdict{margin:12px 0 0;padding:12px 14px;border-radius:8px;border-left:5px solid #b58a1f;background:var(--card-raised);font-weight:600}.verdict b{display:block}.verdict.Bullish{border-color:#2e7d4f}.verdict.Bearish{border-color:#c1121f}
+main{padding-bottom:96px}
+@media(max-width:760px){.control-row textarea{flex:1 0 100%}#clock{display:none}}
